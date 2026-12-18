@@ -12,11 +12,11 @@ well-formed error response instead of a Dokku splash page.
 
 | Layer | Technology |
 |---|---|
-| Ruby version | 3.4.9 (see `.ruby-version`) |
+| Ruby version | 3.4.13 (see `.ruby-version`) |
 | Web framework | Sinatra |
 | Production server | Puma (via Rack) |
 | Development server | WEBrick (via Rack) |
-| Container base | `ruby:3.4.9-slim` (Debian) |
+| Container base | `ruby:3.4.13-slim` (Debian) |
 
 ---
 
