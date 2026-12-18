@@ -97,9 +97,10 @@ The Dockerfile uses a **multi-stage build**:
 - Polls until ready, then asserts HTTP 410 response
 
 **`dokku.yaml`** — runs on pushes to `master` or `dokku`/`dokku**` branches:
-- Deploys to Dokku server: `ssh://dokku@c.iphoting.cc:3022/00-default-dokku`
+- Deploys to Dokku server: `ssh://dokku@dokku-ssh.iphoting.cc/00-default-dokku` through a Cloudflare Access SSH tunnel (`cloudflared access ssh`, pinned image)
 - Uses `SSH_PRIVATE_KEY` secret
-- Force-push enabled; in-progress runs cancelled by concurrency control
+- Force-push enabled; deploys are queued (not cancelled) so Dokku's deploy lock is never left behind
+- Retries the push when the tunnel connection drops or the app is locked; other push failures fail the job
 
 ---
 
